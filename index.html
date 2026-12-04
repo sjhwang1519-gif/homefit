@@ -44,7 +44,7 @@ p{margin:6px 0}
 .btn.danger{color:#c62828;border-color:#e6b4b4}
 .btn.big{min-height:64px;font-size:21px;width:100%}
 .btn.block{width:100%}
-.btn.sm{min-height:44px;font-size:16px;padding:0 14px}
+.btn.sm{min-height:44px;font-size:16px;padding:0 14px;white-space:nowrap;flex-shrink:0}
 .btn:disabled{opacity:.45}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--card);padding:5px;border-radius:14px}
 .seg button{min-height:48px;border:0;border-radius:10px;background:transparent;font-weight:700}
@@ -544,7 +544,7 @@ function renderSettings(){document.body.style.removeProperty('--day');const st=S
  ${st.notify&&notifState==='denied'?'<p class="small" style="color:#c62828">휴대폰 설정에서 이 앱의 알림이 막혀 있어요.</p>':''}${notifState==='none'?'<p class="small sub">이 화면에서는 알림을 쓸 수 없어요. 홈 화면에 설치하면 쓸 수 있어요.</p>':''}
  <label>화면 밝기 테마</label>${seg('sT',[['auto','자동'],['light','밝게'],['dark','어둡게']],st.theme)}
  <h2>동작 단계</h2><p class="small sub">상한을 채우면 운동 화면에서 다음 단계를 제안해요. 여기서 직접 바꿔도 돼요.</p>
- ${Object.keys(EX).map(id=>`<div class="row" style="flex-wrap:nowrap;margin:6px 0"><select id="lv_${id}" data-lv="${id}" aria-label="${esc(EX[id].levels[0].n)} 단계" style="flex:2">${EX[id].levels.map((l,i)=>`<option value="${i}" ${i===lvOf(id)?'selected':''}>${esc(l.n)}</option>`).join('')}</select>${EX[id].bag?`<select data-bk="${id}" aria-label="백팩 책 권수" style="flex:1">${Array.from({length:13},(_,i)=>`<option value="${i}" ${i===booksOf(id)?'selected':''}>${bookTxt(i)}</option>`).join('')}</select>`:''}</div>`).join('')}
+ ${Object.keys(EX).map(id=>`<div class="row" style="flex-wrap:nowrap;margin:6px 0"><select id="lv_${id}" data-lv="${id}" aria-label="${esc(EX[id].levels[EX[id].def||0].n)} 단계" style="flex:2">${EX[id].levels.map((l,i)=>`<option value="${i}" ${i===lvOf(id)?'selected':''}>${esc(l.n)}</option>`).join('')}</select>${EX[id].bag?`<select data-bk="${id}" aria-label="백팩 책 권수" style="flex:1">${Array.from({length:13},(_,i)=>`<option value="${i}" ${i===booksOf(id)?'selected':''}>${bookTxt(i)}</option>`).join('')}</select>`:''}</div>`).join('')}
  <h2>앱 설치</h2>
  ${standalone()?'<p class="sub">홈 화면 앱으로 실행 중이에요. 인터넷 없이도 써요.</p>':installEvt?'<button class="btn pri block" id="inst">홈 화면에 설치</button>':'<p class="small sub">Chrome 메뉴(⋮)에서 \'홈 화면에 추가\' 또는 \'앱 설치\'를 누르세요.</p>'}
  <h2>데이터</h2><p class="small sub">운동 ${S.workouts.length}회, 몸무게 ${S.weights.length}개, 음식 ${S.foods.length}개가 이 휴대폰에 저장돼 있어요.</p>
